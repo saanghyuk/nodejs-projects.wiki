@@ -1,4 +1,4 @@
-<h2>Basic Http</h2>
+<h3>Basic Http</h3>
 <a href="https://nodejs.org/en/about/">https://nodejs.org/en/about/</a>
 
 <pre>
@@ -23,5 +23,10 @@ server.listen(port, hostname, () => {
 그리고, pakcage.json을 갖게 하기 위해서. 
 <Blockquote>npm init</Blockquote>
 
+
+위 상태로 실행 시켜보면, 
+<Blockquote>
+node index.js
+</Blockquote>
 
 
