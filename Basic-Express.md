@@ -36,6 +36,7 @@ app.listen(3000, ()=>{
 });
 
 </pre>
+
 그런데 여기서 중요한건, 
 res.send('<테그>Hello, World</테그>')
 이런식으로 보낼 수 있음. 
@@ -94,7 +95,7 @@ extends layout
 
 block content
     h3 Hello World
-<pre>
+</pre>
 
 
 http://getbootstrap.com/docs/4.0/examples/jumbotron/
