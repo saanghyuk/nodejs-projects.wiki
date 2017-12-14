@@ -33,6 +33,9 @@ node index.js
 <h3>Serve html pages</h3>
 
 <pre>
+frame work없이, node.js그 자체로 만든 웹서버. 
+어려운것 같지만, 한줄씩 따라가면 별거 없음.
+
 const http = require('http'); //http module import
 const url=require('url'); //url을 parse해줌. hostname, port등을 갈라줌. 
 const path = require('path');
