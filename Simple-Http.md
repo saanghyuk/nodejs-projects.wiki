@@ -32,9 +32,11 @@ node index.js
 
 <h3>Serve html pages</h3>
 
-<pre>
 frame work없이, node.js그 자체로 만든 웹서버. 
 어려운것 같지만, 한줄씩 따라가면 별거 없음.
+
+
+<pre>
 
 const http = require('http'); //http module import
 const url=require('url'); //url을 parse해줌. hostname, port등을 갈라줌. 
@@ -88,5 +90,9 @@ http.createServer((req, res)=>{
 }).listen(1337);
 </pre>
 
-참고로 lstat은, 디렉토리에 대한 정보 줌. 
+참고로 lstat은, file에 대한 정보를 받음.
+위 로직을 보면, 파일에 대한 정보를 받으면, try ok, 없으면 바로 404보내고 끝. 
+그리고, createReadStream에서 파일을 읽어서, 
+fileStream.pipe로, 파일을 내보냄. 
+ 
 <a href="http://mudchobo.tistory.com/542">http://mudchobo.tistory.com/542</a>
