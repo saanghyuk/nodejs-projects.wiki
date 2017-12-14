@@ -87,3 +87,6 @@ http.createServer((req, res)=>{
 
 }).listen(1337);
 </pre>
+
+참고로 lstat은, 디렉토리에 대한 정보 줌. 
+<a href="http://mudchobo.tistory.com/542">http://mudchobo.tistory.com/542</a>
