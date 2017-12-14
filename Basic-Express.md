@@ -26,10 +26,24 @@ var app =express();
 app.use(bodyParser.json()); //middleware setup to parse setup
 app.use(bodyParser.urlencoded({extended: false}));
 
+app.get('/', (req, res)=>{
+   res.send('Hello, World')
+});
+
+
 app.listen(3000, ()=>{
     console.log('Server is running on port 3000...');
 });
 
 </pre>
-아직 라우터는 설정하지 않았지만, 이게 기본 셋팅임. 
-<Blockquote>bodyParser.urlencoded true vs false 이 부분은 다시 찾아보자. </Blockquote>
+그런데 여기서 중요한건, 
+res.send('<h1>Hello, World</h1>')
+이런식으로 보낼 수 있음. 
+그런데 이렇게, function안에다가 넣을 수 없잖아. 
+그러니깐 template engine을 쓰는 것. 
+여기서는 jade를 쓴다. 
+
+
+<Blockquote>
+bodyParser.urlencoded true vs false 이 부분은 다시 찾아보자.
+ </Blockquote>
