@@ -7,5 +7,8 @@ Basically its a middleware for parsing JSON, plain text, or just returning a raw
 </Blockquote>
 
 <h4>jade -> templating engine</h4>
+<Blockquote>
+It allows us to use html with node.js
+</Blockquote>
 
 <h4>nodemailer</h4>
