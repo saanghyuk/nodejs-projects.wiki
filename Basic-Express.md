@@ -111,10 +111,54 @@ app.use(express.static(path.join(__dirname, 'public')));
 public folder를 static한 친구들을 위해 쓰겠다는 것.
 그 다음에 html에서
 <pre>
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="/stylesheets/bootstrap.min.css" rel="stylesheet">
 </pre>
 이렇게 하면, express가 알아서 public 안에 있는 css folder를 찾아감. 
 
 
+<h5>jade-converter</h5>
+<a href="http://html2jade.org/">http://html2jade.org/</a>
+여기서 컨버팅 한 후에, 
+layout.jade에 붙여 넣는다.
 
+
+그리고, 라우터에서 변수 던질 수도 있음.
+<h5>app.js</h5>
+<pre>
+app.get('/', (req, res)=>{
+   res.render('index', {title: 'Welcome'});
+});
+</pre> 
+
+<h5>index.jade</h5>
+<pre>
+
+block content
+    .jumbotron
+        .container
+            h1.display-3 #{title}
+            p
+</pre> 
+#하고, 던진 변수명 쓰면 됨. 
+
+또한, jade에서 서로 템플릿 가져다 쓸 수 있음. 
+ex)
+<pre>
+extends layout
+
+block content
+    .jumbotron
+</pre>
+layout이라는 template file을 가지고 와서,
+block content밑에 있는 .jumbtron을 block content로 지정해 놓음. 
+그 다음에 layout에 가서 실제로 그 block content를 쓸 곳에다가 지정 하면 됨
+how?
+<pre>
+              li.nav-item
+                        a.nav-link.disabled(href='/contact') contact
+        main(role='main')
+                block content
+                hr
+</pre>
+이렇게
 
