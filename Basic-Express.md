@@ -37,7 +37,7 @@ app.listen(3000, ()=>{
 
 </pre>
 그런데 여기서 중요한건, 
-res.send('<h1>Hello, World</h1>')
+res.send('<테그>Hello, World</테그>')
 이런식으로 보낼 수 있음. 
 그런데 이렇게, function안에다가 넣을 수 없잖아. 
 그러니깐 template engine을 쓰는 것. 
