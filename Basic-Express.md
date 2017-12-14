@@ -47,3 +47,73 @@ res.send('<테그>Hello, World</테그>')
 <Blockquote>
 bodyParser.urlencoded true vs false 이 부분은 다시 찾아보자.
  </Blockquote>
+
+
+<h3>Page Routes / Views </h3>
+
+<pre>
+app.set('views', path.join(__dirname, 'views')); //views will be in views directory
+app.set('view engine', 'jade'); //I will use jade for my templating engine
+
+app.use(bodyParser.json()); //middleware setup to parse setup
+app.use(bodyParser.urlencoded({extended: false}));
+
+app.get('/', (req, res)=>{
+   res.render('index');
+});
+</pre>
+
+<h5>views/index.jade</h5>
+<pre>
+h3 Hello World
+</pre>
+
+jade는 기본적으로 테그 대신, indent로 작동함. 
+<a href="https://naltatis.github.io/jade-syntax-docs/">jade document</a>
+같은 레벨에 있으면, 같은 들여쓰기. 
+내부에 있으면, 들여쓰기를 해야함. 
+들여쓰기든, 띄어쓰기든 상관 없지만, 같은 수준이면 consistent 해야함. 
+
+그럼 이제, nav같은거는 어떻게?
+모든 views마다 만들 수 없잖아.
+그걸 할 수 있음.
+<h5>layout.jade</h5>
+<pre>
+doctype html
+html
+    head
+        title my jade template
+    body
+        h1 Hello World
+</pre>
+
+이제 index에서도 이 layout을 쓰고 싶잖아. how?
+index.jade의 맨 위에다가
+<pre>
+extends layout
+
+block content
+    h3 Hello World
+<pre>
+
+
+http://getbootstrap.com/docs/4.0/examples/jumbotron/
+여기 있는 템플릿을 써보자. 
+이 템플릿코드를 복사해서, 
+jade로 converting 하면 됨. 
+There is jade converter we can use. 
+참고로 bootstrap을 쓸때도, 
+다운로드 해서 쓸꺼면, 미들웨어로 public folder 사용한다고 명시해야함. 
+<pre>
+app.use(express.static(path.join(__dirname, 'public')));
+</pre>
+public folder를 static한 친구들을 위해 쓰겠다는 것.
+그 다음에 html에서
+<pre>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+</pre>
+이렇게 하면, express가 알아서 public 안에 있는 css folder를 찾아감. 
+
+
+
+
