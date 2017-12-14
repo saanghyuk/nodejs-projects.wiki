@@ -14,3 +14,22 @@ It allows us to use html with node.js
 <h4>nodemailer</h4>
 
 <h3>App.js</h3>
+
+<pre>
+var express = require('express');
+var path = require('path');
+var bodyParser= require('body-parser');
+var nodemailer = require('nodemailer');
+
+
+var app =express();
+app.use(bodyParser.json()); //middleware setup to parse setup
+app.use(bodyParser.urlencoded({extended: false}));
+
+app.listen(3000, ()=>{
+    console.log('Server is running on port 3000...');
+});
+
+</pre>
+아직 라우터는 설정하지 않았지만, 이게 기본 셋팅임. 
+<Blockquote>bodyParser.urlencoded true vs false 이 부분은 다시 찾아보자. </Blockquote>
